@@ -183,14 +183,14 @@ def format_movie_data(movie_dynamo_data, name):
             }
 
         if name == 'decades':
-           formatted_movie['genres'] = [movie["year"][:3] + "0s"]
+            formatted_movie['genres'] = formatted_movie['genres'] + [movie["year"][:3] + "0s"]
 
         if name == 'trending':
             # Getting the anniversary year genres
             formatted_movie['genres'] = get_trending_genres(formatted_movie)
         
         if name == 'directors':
-            formatted_movie['genres'] = get_director_genre(movie["director"])
+            formatted_movie['genres'] = formatted_movie['genres'] + get_director_genre(movie["director"])
         
         formatted_movie_list.append(formatted_movie)
 
